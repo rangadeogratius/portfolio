@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ranga Deogratius | Portfolio</title>
+<link rel="stylesheet" href="styles.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ranga Deogratius</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <span id="darkToggle">🌙</span>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="codeRain"></canvas>
+  <div id="particles-js"></div>
+  <div id="hexOverlay"></div>
+  <div class="hero-content">
+    <h2>Welcome to My Portfolio</h2>
+    <div id="typing"></div>
+    <p>I create digital products and solutions that solve real problems. From AI companions to web & mobile apps, I help turn ideas into reality.</p>
+    <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Hire Me</button>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="glass">
+    <p>Hi 👋 I’m <strong>Ranga Deogratius</strong>, a passionate software developer from Uganda. I build web & mobile apps, AI systems, and IoT solutions. My goal is to combine creativity and technology to make a lasting impact 🚀.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="glass skills">
+    <span class="skill">Python Programming</span>
+    <span class="skill">Web Design (HTML, CSS, JS)</span>
+    <span class="skill">Mobile App Development</span>
+    <span class="skill">Data Science</span>
+    <span class="skill">Graphics Design</span>
+    <span class="skill">Network Security</span>
+    <span class="skill">Computer Maintenance</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects">
+    <div class="project-card"><h3>🚆 Train Ticket Booking</h3><p>Web system for Uganda Railways to manage ticket reservations efficiently.</p></div>
+    <div class="project-card"><h3>📊 Results Management System</h3><p>Automates result delivery for universities, sending results directly via email.</p></div>
+    <div class="project-card"><h3>🚗 Preowned Car Sales</h3><p>Helps dealerships manage car listings and transactions seamlessly.</p></div>
+    <div class="project-card"><h3>🤖 AI Mental Health Companion</h3><p>Menti, a prototype chatbot designed to support users’ mental well-being.</p></div>
+    <div class="project-card"><h3>🗳 Cavendish Guild Office Chatbot</h3><p>Chatbot for Cavendish University Guild Office to assist students with queries.</p></div>
+    <div class="project-card"><h3>🌱 IoT Gas Detection System</h3><p>IoT system to monitor hazardous gases in factories and greenhouses for safety.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="glass contact-info">
+    <p>Email: <a href="mailto:deogratiusranga@gmail.com">deogratiusranga@gmail.com</a></p>
+    <p>Phone: <a href="tel:+256780771611">+256 780 771 611</a></p>
+  </div>
+  <div class="glass contact-form">
+    <h3>Send Me a Message</h3>
+    <form id="messageForm">
+      <input type="text" id="msgName" placeholder="Your Name" required>
+      <input type="email" id="msgEmail" placeholder="Your Email" required>
+      <textarea id="msgContent" placeholder="Your Message" required></textarea>
+      <button type="submit" class="send-btn">Send Message</button>
+      <p id="msgStatus"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Ranga Deogratius | Built with ❤️ using HTML, CSS & JS</p>
+  <a href="#about">Back to top ↑</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  // Particles only in hero
+  particlesJS("particles-js", {
+    particles:{number:{value:60,density:{enable:true,value_area:800}},color:{value:"#00e6ff"},shape:{type:"circle"},opacity:{value:0.5,random:true},size:{value:3,random:true},line_linked:{enable:true,distance:150,color:"#00e6ff",opacity:0.4,width:1},move:{enable:true,speed:2,direction:"none",random:false,straight:false,out_mode:"out"}},
+    interactivity:{detect_on:"canvas",events:{onhover:{enable:true,mode:"repulse"},onclick:{enable:true,mode:"push"}},modes:{repulse:{distance:100},push:{particles_nb:4}}},
+    retina_detect:true
+  });
+
+  // Typing Effect
+  const roles=["Software Developer","Mobile App Developer","Data Scientist","Creative Designer"];
+  let i=0,j=0,isDeleting=false,currentRole="";
+  function typeEffect(){
+    currentRole=roles[i];
+    document.getElementById("typing").innerHTML=currentRole.substring(0,j);
+    if(!isDeleting&&j<currentRole.length){j++; setTimeout(typeEffect,150);}
+    else if(isDeleting&&j>0){j--; setTimeout(typeEffect,100);}
+    else{isDeleting=!isDeleting;if(!isDeleting)i=(i+1)%roles.length; setTimeout(typeEffect,1000);}
+  }
+  typeEffect();
+
+  // Dark/Light Toggle
+  const darkToggle=document.getElementById("darkToggle");
+  darkToggle.addEventListener("click",()=>{document.body.classList.toggle("dark");darkToggle.textContent=document.body.classList.contains("dark")?"☀️":"🌙";});
+
+  // Google Sheets Messaging
+  const msgForm=document.getElementById("messageForm");
+  const msgStatus=document.getElementById("msgStatus");
+  msgForm.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const name=document.getElementById("msgName").value.trim();
+    const email=document.getElementById("msgEmail").value.trim();
+    const message=document.getElementById("msgContent").value.trim();
+    if(!name||!email||!message){msgStatus.style.color="#ff4c4c"; msgStatus.textContent="⚠️ Please fill in all fields."; return;}
+    fetch("https://script.google.com/macros/s/AKfycbzg6ZtOCiDAQ1C0AxewY5OlA5dTH7pwtVomkal69ki4CX801v8OJg5zlNbyiBX5QmBecQ/exec",{
+      method:"POST",
+      body:JSON.stringify({name:name,email:email,message:message}),
+      headers:{"Content-Type":"application/json"}
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      if(data.result==="success"){msgStatus.style.color="#00ff99"; msgStatus.textContent="✅ Message sent successfully!"; msgForm.reset();}
+    })
+    .catch(err=>{msgStatus.style.color="#ff4c4c"; msgStatus.textContent="❌ Failed to send. Try again."; console.error(err);});
+  });
+
+  // Matrix Code Rain only in hero
+  const heroCanvas=document.getElementById('codeRain');
+  const heroCtx=heroCanvas.getContext('2d');
+  function resizeCanvas(){ heroCanvas.width=heroCanvas.offsetWidth; heroCanvas.height=heroCanvas.offsetHeight; }
+  resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+  const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; const fontSize=14; let columns=Math.floor(heroCanvas.width/fontSize); let drops=Array(columns).fill(1);
+  function drawMatrix(){
+    heroCtx.fillStyle="rgba(0,0,0,0.05)"; heroCtx.fillRect(0,0,heroCanvas.width,heroCanvas.height);
+    heroCtx.fillStyle="#0f0"; heroCtx.font=fontSize+"px monospace";
+    for(let i=0;i<drops.length;i++){
+      const text=letters[Math.floor(Math.random()*letters.length)];
+      heroCtx.fillText(text,i*fontSize,drops[i]*fontSize);
+      if(drops[i]*fontSize>heroCanvas.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    }
+    columns=Math.floor(heroCanvas.width/fontSize); drops.length=columns;
+  }
+  setInterval(drawMatrix,50);
+
+  // Fade-in on scroll
+  const sections=document.querySelectorAll('section, .hero-content');
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity=1; entry.target.style.transform="translateY(0)";}})},{threshold:0.2});
+  sections.forEach(section=>observer.observe(section));
+</script>
+
+</body>
+</html>
